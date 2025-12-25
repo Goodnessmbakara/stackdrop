@@ -8,6 +8,8 @@ import { getDrop, getClaimStatus, claimDrop, Drop, ClaimStatus } from '@/lib/con
 import { microStxToStx, truncateAddress, getExplorerUrl } from '@/lib/stacks';
 import { ConnectButton } from '@/components/ConnectButton';
 
+import { ShareButton } from '@/components/ShareButton';
+
 export default function ClaimDropPage() {
   const params = useParams();
   const searchParams = useSearchParams();
@@ -80,10 +82,7 @@ export default function ClaimDropPage() {
     ? `${window.location.origin}/drop/${dropId}?ref=${address}`
     : '';
 
-  const copyRefLink = () => {
-    navigator.clipboard.writeText(referralLink);
-    alert("Referral link copied!");
-  };
+  const shareText = `Check out this STX airdrop on StackDrop! Claim ${drop ? microStxToStx(drop.amountPerClaim) : ''} STX and join the revolution.`;
 
   if (loading) {
     return (
@@ -109,7 +108,7 @@ export default function ClaimDropPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#1a1a2e] to-[#0a0a0f] pt-32 pb-20 px-6">
-      <div className="container mx-auto max-w-2xl">
+      <div className="container mx-auto max-w-2xl text-white">
         <Link href="/explore" className="text-gray-400 hover:text-white mb-8 inline-block">
             ← Back to Explore
         </Link>
@@ -119,7 +118,7 @@ export default function ClaimDropPage() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
             
             <div className="relative z-10 text-center">
-                <div className="inline-block bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-sm text-gray-300 mb-6">
+                <div className="inline-block bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-sm text-gray-300 mb-6 font-bold">
                     Drop #{drop.dropId}
                 </div>
                 
@@ -148,27 +147,19 @@ export default function ClaimDropPage() {
                             <ConnectButton />
                         </div>
                     ) : hasClaimed ? (
-                        <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-6">
+                        <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-6 text-white">
                             <h3 className="text-xl font-bold text-green-400 mb-2">Successfully Claimed! 🎉</h3>
                             <p className="text-gray-300 mb-6">
                                 You've claimed your STX. Now invite friends to earn {drop.referralBonusPercent}% bonus on their claims!
                             </p>
                             
-                            <div className="bg-black/30 rounded-lg p-4 flex items-center justify-between gap-4 mb-4">
-                                <code className="text-sm text-gray-400 truncate flex-1">{referralLink}</code>
-                                <button 
-                                    onClick={copyRefLink}
-                                    className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors"
-                                >
-                                    Copy
-                                </button>
-                            </div>
+                            <ShareButton url={referralLink} text={shareText} />
                             
                             {txId && (
                                 <a 
                                     href={getExplorerUrl(txId)} 
                                     target="_blank" 
-                                    className="text-sm text-primary hover:underline block"
+                                    className="text-sm text-primary hover:underline block mt-4"
                                 >
                                     View Transaction
                                 </a>

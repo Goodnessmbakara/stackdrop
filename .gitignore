@@ -2,8 +2,13 @@ node_modules/
 .next/
 out/
 dist/
+.env
 .env*.local
 .DS_Store
 *.log
 .vercel
 .turbo
+Clarinet.lock
+manifest.json
+coverage/
+.temp/

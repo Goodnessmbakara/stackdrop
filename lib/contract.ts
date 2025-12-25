@@ -113,7 +113,74 @@ export async function claimDrop(
   });
 }
 
+export async function refundUnclaimed(
+  dropId: number,
+  onFinish: (data: any) => void,
+  onCancel: () => void
+) {
+  await openContractCall({
+    network,
+    contractAddress: CONTRACT_ADDRESS,
+    contractName: CONTRACT_NAME,
+    functionName: "refund-unclaimed",
+    functionArgs: [uintCV(dropId)],
+    postConditionMode: PostConditionMode.Allow,
+    onFinish,
+    onCancel,
+    appDetails: {
+      name: "StackDrop",
+      icon: window.location.origin + "/icon.png",
+    },
+  });
+}
+
+export async function cancelDrop(
+  dropId: number,
+  onFinish: (data: any) => void,
+  onCancel: () => void
+) {
+  await openContractCall({
+    network,
+    contractAddress: CONTRACT_ADDRESS,
+    contractName: CONTRACT_NAME,
+    functionName: "cancel-drop",
+    functionArgs: [uintCV(dropId)],
+    postConditionMode: PostConditionMode.Allow,
+    onFinish,
+    onCancel,
+    appDetails: {
+      name: "StackDrop",
+      icon: window.location.origin + "/icon.png",
+    },
+  });
+}
+
 // Read-only functions
+
+export async function getReferralEarnings(dropId: number, userAddress: string): Promise<ReferralStats | null> {
+  try {
+    const result = await callReadOnlyFunction({
+      network,
+      contractAddress: CONTRACT_ADDRESS,
+      contractName: CONTRACT_NAME,
+      functionName: "get-referral-earnings",
+      functionArgs: [uintCV(dropId), principalCV(userAddress)],
+      senderAddress: userAddress,
+    });
+    
+    const value = cvToValue(result);
+    if (!value || !value.value) return null;
+    
+    const data = value.value;
+    return {
+      totalReferrals: Number(data['total-referrals'].value),
+      totalEarned: Number(data['total-earned'].value),
+    };
+  } catch (e) {
+    console.error("Error fetching referral earnings:", e);
+    return null;
+  }
+}
 
 export async function getDrop(dropId: number, userAddress: string): Promise<Drop | null> {
   try {

@@ -1,133 +1,101 @@
-# StackDrop 🚀
+# StackDrop 🪂
 
-**Viral STX Airdrop Distribution Platform**  
-*Built for the Stacks + WalletConnect Builder Challenge 2025*
+> **Share STX in seconds** - The easiest way to create and distribute STX airdrops
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/Goodnessmbakara/stackdrop)
+Built for **Stacks + WalletConnect Challenge #3**
 
-StackDrop is an incentivized airdrop platform that enables creators to distribute STX rewards with built-in referral mechanics, maximizing onchain activity and user engagement.
+## 🌟 What is StackDrop?
 
-## 🌟 Key Features
+StackDrop is a decentralized social airdrop platform that enables creators, DAOs, and brands to distribute STX tokens via shareable links, QR codes, and social handles. Create a campaign in 60 seconds, share a link, and let recipients claim with one click.
 
-- **Viral Mechanics**: Built-in 0-20% referral bonuses to incentivize sharing.
-- **Smart Contract Security**: Powered by Clarity (Bitcoin Layer 2).
-- **Modern Web3 UX**: Seamless wallet connection using **Reown AppKit**.
-- **Transparency**: All claims and referrals are verifiable onchain.
+## ✨ Features
 
-## 🛠️ Technology Stack
+- **🚀 One-Click Campaigns**: Create STX airdrop campaigns in under 60 seconds
+- **🔗 Shareable Links**: Generate unique claim links for easy distribution
+- **⚡ Instant Claims**: Recipients claim STX in one transaction via WalletConnect
+- **📊 Dashboard**: Track all your campaigns and claims in real-time
+- **💎 Premium UI**: Beautiful, modern interface with glassmorphism and smooth animations
+- **🔐 Secure**: Non-custodial, trustless smart contract on Stacks blockchain
+- **💰 Low Fees**: Only 1% platform fee
 
-- **L2 Blockchain**: [Stacks](https://stacks.co) (Bitcoin Layer 2)
-- **Smart Contracts**: [Clarity](https://clarity-lang.org)
-- **Frontend**: [Next.js 15](https://nextjs.org), React 19, TypeScript
-- **Wallet Connection**: [Reown AppKit](https://reown.com)
-- **Styling**: Tailwind CSS, Framer Motion
+## 🛠️ Tech Stack
+
+- **Smart Contract**: Clarity (Stacks Blockchain)
+- **Frontend**: SvelteKit + TypeScript
+- **Styling**: Tailwind CSS
+- **Wallet Integration**: Reown AppKit (WalletConnect)
+- **Deployment**: Vercel
+
+## 📦 Project Structure
+
+```
+stackdrop/
+├── contracts/               # Clarity smart contracts
+│   └── stackdrop-v1.clar
+├── frontend/                # SvelteKit application
+│   ├── src/
+│   │   ├── lib/
+│   │   │   └── wallet.ts   # Wallet & contract integration
+│   │   ├── routes/
+│   │   │   ├── +page.svelte           # Landing page
+│   │   │   ├── create/+page.svelte    # Create campaign
+│   │   │   ├── claim/[id]/+page.svelte # Claim page
+│   │   │   └── dashboard/+page.svelte  # User dashboard
+│   │   └── app.css
+│   └── static/
+└── README.md
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+)
-- [Clarinet](https://github.com/hirosystems/clarinet) (for contract development)
-- A Stacks Wallet (e.g., [Hiro](https://wallet.hiro.so/) or [Xverse](https://www.xverse.app/))
+- Node.js 18+ and npm
+- Stacks wallet (Leather, Xverse, etc.)
 
 ### Installation
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Goodnessmbakara/stackdrop.git
-   cd stackdrop
-   ```
+1. Install frontend dependencies:
+```bash
+cd frontend
+npm install
+```
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+2. Run development server:
+```bash
+npm run dev
+```
 
-3. **Configure environment variables**:
-   Create a `.env.local` file:
-   ```env
-   NEXT_PUBLIC_REOWN_PROJECT_ID=your_project_id
-   NEXT_PUBLIC_NETWORK=testnet
-   NEXT_PUBLIC_CONTRACT_ADDRESS=ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackdrop
-   ```
+3. Open [http://localhost:5173](http://localhost:5173)
 
-4. **Run development server**:
-   ```bash
-   npm run dev
-   ```
+## 📝 Smart Contract
 
-## 📜 Smart Contract
+The StackDrop smart contract (`stackdrop-v1.clar`) provides:
 
-The core contract `stackdrop.clar` manages:
-- `create-drop`: creators escrow STX and define rules.
-- `claim-from-drop`: users claim rewards (with optional referral attribution).
-- `refund-unclaimed`: creators retrieve funds after expiry.
+- **`create-campaign`**: Create new airdrop campaign
+- **`claim-drop`**: Claim STX from campaign  
+- **`refund-unclaimed`**: Refund unclaimed STX
+- **`get-campaign`**: Get campaign details
+- **`get-campaign-stats`**: Get campaign statistics
 
-## 📑 Challenge Compliance
+## 🎯 Use Cases
 
-This project utilizes the following required SDKs:
-- `@reown/appkit`
-- `@stacks/connect`
-- `@stacks/transactions`
-- `@stacks/network`
+- **Creators**: Reward fans and supporters
+- **Events**: Distribute STX at conferences
+- **DAOs**: Reward contributors
+- **Marketing**: Run promotional campaigns
+
+## 📊 Challenge Metrics
+
+Built for **Stacks + WalletConnect Challenge #3**:
+
+- ✅ WalletConnect integration via Reown AppKit
+- ✅ Clarity 4 smart contract
+- ✅ Production-ready application
+- ✅ Premium UX/UI design
 
 ---
 
-Built with ❤️ by [Goodness Mbakara](https://github.com/Goodnessmbakara)
+**Made with ❤️ for the Stacks ecosystem**
 
-#### Environment Variables
-
-Create `.env.local`:
-```env
-NEXT_PUBLIC_REOWN_PROJECT_ID=your_reown_project_id
-NEXT_PUBLIC_NETWORK=testnet
-```
-
-Get your Reown Project ID at [cloud.reown.com](https://cloud.reown.com)
-
-### Smart Contract
-
-The `stackdrop.clar` contract provides:
-- `create-drop`: Lock STX and configure distribution
-- `claim-from-drop`: Claim allocation (with optional referrer)
-- `refund-unclaimed`: Retrieve unclaimed tokens after expiry
-- `cancel-drop`: Emergency cancellation (only if no claims)
-
-### Project Structure
-
-```
-stackdrop/
-├── app/                    # Next.js app directory
-│   ├── layout.tsx         # Root layout with AppKit provider
-│   ├── page.tsx           # Landing page
-│   ├── create/            # Drop creation page
-│   ├── explore/           # Browse drops
-│   └── drop/[id]/         # Drop detail & claim
-├── components/            # React components
-├── contracts/             # Clarity smart contracts
-├── lib/                   # Utilities & helpers
-└── tests/                 # Contract tests
-```
-
-### Contributing to Stacks Builder Challenge
-
-This project is built for the Stacks + WalletConnect Builder Challenge (Dec 22-30, 2025).
-
-**Required SDKs Used**:
-- ✅ @reown/appkit
-- ✅ @stacks/connect
-- ✅ @stacks/transactions
-- ✅ @stacks/network
-
-**Activity Tracking**:
-- GitHub repository with required SDKs
-- Onchain activity via deployed contracts
-- Unique users and transaction volume
-
-### License
-
-MIT
-
-### Built With ❤️ 
-
-For the Stacks community and the future of Bitcoin DeFi.
+🪂 **StackDrop** - Share STX in Seconds

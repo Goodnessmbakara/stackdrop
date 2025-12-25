@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ConnectButton } from "@/components/ConnectButton";
 
+import { StatCounter } from "@/components/StatCounter";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#1a1a2e] to-[#0a0a0f]">
@@ -8,7 +10,11 @@ export default function Home() {
       <header className="fixed top-0 left-0 right-0 z-50 glass">
         <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="text-2xl font-bold gradient-text">StackDrop</div>
-          <ConnectButton />
+          <div className="flex items-center gap-6">
+            <Link href="/explore" className="text-gray-400 hover:text-white transition-colors">Explore</Link>
+            <Link href="/dashboard" className="text-gray-400 hover:text-white transition-colors">Dashboard</Link>
+            <ConnectButton />
+          </div>
         </nav>
       </header>
 
@@ -18,7 +24,7 @@ export default function Home() {
           <h1 className="text-6xl md:text-8xl font-bold mb-6">
             <span className="gradient-text">Viral</span> STX Airdrops
           </h1>
-          <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto text-balance">
             Distribute STX rewards to your community with built-in referral incentives.
             Maximize reach, engagement, and transaction volume.
           </p>
@@ -43,10 +49,10 @@ export default function Home() {
       {/* Stats Section */}
       <section className="py-16 px-6">
         <div className="container mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <StatCard title="Total Distributed" value="0 STX" />
-            <StatCard title="Active Drops" value="0" />
-            <StatCard title="Total Claims" value="0" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+            <StatCounter title="Total Distributed" label="Total Distributed" value={0} suffix=" STX" />
+            <StatCounter title="Active Drops" label="Active Drops" value={0} />
+            <StatCounter title="Total Claims" label="Total Claims" value={0} />
           </div>
         </div>
       </section>

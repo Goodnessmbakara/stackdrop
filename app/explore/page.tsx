@@ -6,6 +6,8 @@ import { useAppKitAccount } from '@reown/appkit/react';
 import { getDropNonce, getDrop, Drop } from '@/lib/contract';
 import { microStxToStx, truncateAddress } from '@/lib/stacks';
 
+import { DropCard } from '@/components/DropCard';
+
 export default function ExploreDrops() {
   const { address } = useAppKitAccount();
   const [drops, setDrops] = useState<Drop[]>([]);
@@ -29,9 +31,6 @@ export default function ExploreDrops() {
             }
             
             const results = await Promise.all(dropPromises);
-            // Filter out nulls and inactive/expired if desired, but let's show all for now
-            // Maybe filter out fully claimed or expired ones for the main view?
-            // Let's show everything but active ones highlighted.
             const validDrops = results.filter((d): d is Drop => d !== null);
             setDrops(validDrops);
         } catch (err) {
@@ -65,18 +64,13 @@ export default function ExploreDrops() {
         {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
-                    <div key={i} className="glass rounded-2xl p-6 h-64 animate-pulse">
-                        <div className="h-4 bg-white/10 rounded w-1/3 mb-4"></div>
-                        <div className="h-8 bg-white/10 rounded w-1/2 mb-8"></div>
-                        <div className="h-4 bg-white/10 rounded w-full mb-2"></div>
-                        <div className="h-4 bg-white/10 rounded w-2/3"></div>
-                    </div>
+                    <div key={i} className="glass rounded-2xl p-6 h-64 animate-pulse"></div>
                 ))}
             </div>
         ) : drops.length === 0 ? (
-            <div className="text-center py-20 glass rounded-2xl">
+            <div className="text-center py-20 glass rounded-2xl text-white">
                 <p className="text-2xl text-gray-400 mb-6">No drops found yet 😢</p>
-                <p className="text-gray-500 mb-8">Be the first to create one!</p>
+                <p className="text-gray-500 mb-8 text-white">Be the first to create one!</p>
                 <Link
                     href="/create"
                     className="px-8 py-4 bg-gradient-to-r from-primary to-accent rounded-xl font-bold text-lg hover:glow transition-all"
@@ -86,55 +80,9 @@ export default function ExploreDrops() {
             </div>
         ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {drops.map((drop) => {
-                    const isExpired = false; // We would need current block height to check strictly
-                    const percentClaimed = (drop.claimedCount / drop.maxClaims) * 100;
-                    
-                    return (
-                        <Link 
-                            key={drop.dropId} 
-                            href={`/drop/${drop.dropId}`}
-                            className="group glass rounded-2xl p-6 hover:border-primary/50 transition-all hover:-translate-y-1 block"
-                        >
-                            <div className="flex justify-between items-start mb-6">
-                                <div className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                                    {drop.active ? 'Active' : 'Ended'}
-                                </div>
-                                <div className="text-right">
-                                    <div className="text-2xl font-bold text-white">
-                                        {microStxToStx(drop.amountPerClaim)} <span className="text-sm font-normal text-gray-400">STX</span>
-                                    </div>
-                                    <div className="text-xs text-gray-500">per claim</div>
-                                </div>
-                            </div>
-                            
-                            <div className="mb-6">
-                                <div className="flex justify-between text-sm text-gray-400 mb-2">
-                                    <span>Progress</span>
-                                    <span>{drop.claimedCount} / {drop.maxClaims} claimed</span>
-                                </div>
-                                <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                                    <div 
-                                        className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
-                                        style={{ width: `${percentClaimed}%` }}
-                                    ></div>
-                                </div>
-                            </div>
-                            
-                            <div className="flex justify-between items-center text-sm border-t border-white/10 pt-4 mt-4">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-500"></div>
-                                    <span className="text-gray-400">{truncateAddress(drop.creator)}</span>
-                                </div>
-                                {drop.referralBonusPercent > 0 && (
-                                    <span className="text-green-400 font-medium">
-                                        +{drop.referralBonusPercent}% Bonus
-                                    </span>
-                                )}
-                            </div>
-                        </Link>
-                    );
-                })}
+                {drops.map((drop) => (
+                    <DropCard key={drop.dropId} drop={drop} />
+                ))}
             </div>
         )}
       </div>
