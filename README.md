@@ -1,44 +1,79 @@
-# StackDrop
+# StackDrop 🚀
 
-## 🚀 Viral STX Airdrop Distribution Platform
+**Viral STX Airdrop Distribution Platform**  
+*Built for the Stacks + WalletConnect Builder Challenge 2025*
 
-StackDrop enables creators to distribute STX rewards to their community with built-in viral referral mechanics. Built for the **Stacks Builder Challenge 2025**.
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/Goodnessmbakara/stackdrop)
 
-### Features
+StackDrop is an incentivized airdrop platform that enables creators to distribute STX rewards with built-in referral mechanics, maximizing onchain activity and user engagement.
 
-- **Easy Drop Creation**: Lock STX and configure distribution in under 2 minutes
-- **Referral Rewards**: Built-in bonus system drives viral growth
-- **Secure Smart Contracts**: Written in Clarity for Bitcoin-level security
-- **Seamless Wallet Connection**: Powered by Reown AppKit
-- **Beautiful UI**: Premium glassmorphism design with smooth animations
+## 🌟 Key Features
 
-### Tech Stack
+- **Viral Mechanics**: Built-in 0-20% referral bonuses to incentivize sharing.
+- **Smart Contract Security**: Powered by Clarity (Bitcoin Layer 2).
+- **Modern Web3 UX**: Seamless wallet connection using **Reown AppKit**.
+- **Transparency**: All claims and referrals are verifiable onchain.
 
-- **Smart Contracts**: Clarity
-- **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: TailwindCSS, Framer Motion
-- **Wallet Integration**: Reown AppKit, @stacks/connect
-- **Blockchain**: Stacks (Bitcoin Layer 2)
+## 🛠️ Technology Stack
 
-### Getting Started
+- **L2 Blockchain**: [Stacks](https://stacks.co) (Bitcoin Layer 2)
+- **Smart Contracts**: [Clarity](https://clarity-lang.org)
+- **Frontend**: [Next.js 15](https://nextjs.org), React 19, TypeScript
+- **Wallet Connection**: [Reown AppKit](https://reown.com)
+- **Styling**: Tailwind CSS, Framer Motion
 
-#### Prerequisites
-- Node.js 18+
-- Clarinet CLI
-- Stacks wallet (Hiro or Xverse)
+## 🚀 Getting Started
 
-#### Installation
+### Prerequisites
 
-```bash
-# Install dependencies
-npm install
+- [Node.js](https://nodejs.org/) (v18+)
+- [Clarinet](https://github.com/hirosystems/clarinet) (for contract development)
+- A Stacks Wallet (e.g., [Hiro](https://wallet.hiro.so/) or [Xverse](https://www.xverse.app/))
 
-# Run development server
-npm run dev
+### Installation
 
-# Test smart contracts
-npm run contract-test
-```
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Goodnessmbakara/stackdrop.git
+   cd stackdrop
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables**:
+   Create a `.env.local` file:
+   ```env
+   NEXT_PUBLIC_REOWN_PROJECT_ID=your_project_id
+   NEXT_PUBLIC_NETWORK=testnet
+   NEXT_PUBLIC_CONTRACT_ADDRESS=ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackdrop
+   ```
+
+4. **Run development server**:
+   ```bash
+   npm run dev
+   ```
+
+## 📜 Smart Contract
+
+The core contract `stackdrop.clar` manages:
+- `create-drop`: creators escrow STX and define rules.
+- `claim-from-drop`: users claim rewards (with optional referral attribution).
+- `refund-unclaimed`: creators retrieve funds after expiry.
+
+## 📑 Challenge Compliance
+
+This project utilizes the following required SDKs:
+- `@reown/appkit`
+- `@stacks/connect`
+- `@stacks/transactions`
+- `@stacks/network`
+
+---
+
+Built with ❤️ by [Goodness Mbakara](https://github.com/Goodnessmbakara)
 
 #### Environment Variables
 
